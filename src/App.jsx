@@ -305,8 +305,8 @@ const AuthModal = ({ isOpen, onClose, initialMode = 'login', onAuthSuccess, serv
 
     if (serverOnline) {
       try {
-        const endpoint = mode === 'signup' ? 'http://localhost:5000/api/auth/signup' : 'http://localhost:5000/api/auth/login';
-        const res = await fetch(endpoint, {
+       const endpoint = mode === 'signup' ? 'https://resume-back-hccx.onrender.com/api/auth/signup' : 'https://resume-back-hccx.onrender.com/api/auth/login';
+         const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email, password })
@@ -511,8 +511,8 @@ export default function App() {
       try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 2000);
-        const res = await fetch('http://localhost:5000/api/health', { 
-          method: 'GET',
+        const res = await fetch('https://resume-back-hccx.onrender.com/api/health', {
+           method: 'GET',
           signal: controller.signal 
         });
         clearTimeout(timeoutId);
