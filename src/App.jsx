@@ -82,7 +82,7 @@ const safeStorage = {
   }
 };
 
-const apiKey = ""; // Runtime-provided Gemini API key
+const apiKey = "AQ.Ab8RN6KS2-j5TvlRlEmo2OTfyD14tZqEnDNpk4EmoQgT_s3_pA"; // Runtime-provided Gemini API key
 
 async function callGemini(prompt, systemInstruction = "You are an expert ATS career strategist and resume writer. Provide concise, high-impact responses.") {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
