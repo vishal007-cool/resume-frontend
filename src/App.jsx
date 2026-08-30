@@ -49,6 +49,26 @@ import {
   Mail
 } from 'lucide-react';
 
+// =========================================================================
+// 1. BACKEND API CONNECTION CONFIGURATION (EXPRESS & MONGODB)
+// =========================================================================
+export const BACKEND_CONFIG = {
+   BASE_URL: 'https://resume-back-hccx.onrender.com',
+ENDPOINTS: {
+  HEALTH: 'https://resume-back-hccx.onrender.com/api/health',
+  LOGIN: 'https://resume-back-hccx.onrender.com/api/auth/login',
+  SIGNUP: 'https://resume-back-hccx.onrender.com/api/auth/signup',
+  RESUME_GET: (userId) => `https://resume-back-hccx.onrender.com/api/resume/${userId}`,
+  RESUME_SYNC: 'https://resume-back-hccx.onrender.com/api/resume/sync',
+  RESUME_DELETE: (userId) => `https://resume-back-hccx.onrender.com/api/resume/${userId}`
+}
+};
+
+// =========================================================================
+// 2. AI CONFIGURATION (GEMINI API KEY)
+// =========================================================================
+const apiKey = "AQ.Ab8RN6KS2-j5TvlRlEmo2OTfyD14tZqEnDNpk4EmoQgT_s3_pA";
+
 const safeStorage = {
   get: (key, fallback) => {
     try {
@@ -82,10 +102,8 @@ const safeStorage = {
   }
 };
 
-const apiKey = "AQ.Ab8RN6KS2-j5TvlRlEmo2OTfyD14tZqEnDNpk4EmoQgT_s3_pA"; // Runtime-provided Gemini API key
-
 async function callGemini(prompt, systemInstruction = "You are an expert ATS career strategist and resume writer. Provide concise, high-impact responses.") {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
   
   const payload = {
     contents: [{ parts: [{ text: prompt }] }],
@@ -305,8 +323,8 @@ const AuthModal = ({ isOpen, onClose, initialMode = 'login', onAuthSuccess, serv
 
     if (serverOnline) {
       try {
-       const endpoint = mode === 'signup' ? 'https://resume-back-hccx.onrender.com/api/auth/signup' : 'https://resume-back-hccx.onrender.com/api/auth/login';
-         const res = await fetch(endpoint, {
+        const endpoint = mode === 'signup' ? BACKEND_CONFIG.ENDPOINTS.SIGNUP : BACKEND_CONFIG.ENDPOINTS.LOGIN;
+        const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email, password })
@@ -511,8 +529,8 @@ export default function App() {
       try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 2000);
-        const res = await fetch('https://resume-back-hccx.onrender.com/api/health', {
-           method: 'GET',
+        const res = await fetch(BACKEND_CONFIG.ENDPOINTS.HEALTH, { 
+          method: 'GET',
           signal: controller.signal 
         });
         clearTimeout(timeoutId);
